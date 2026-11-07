@@ -2334,8 +2334,16 @@ URL, so the restore path works against the extended override. The following
 `poll_interval_minutes=1000000 update_url=https://127.0.0.1:9/ source=OVERRIDE`.
 On the second boot otad started before MobileConfig and slept for 241
 minutes, while its effective config already read `kOtaJsonUrl` as
-`https://127.0.0.1:9/`. The wake-up check at the end of that sleep is the
-remaining observation.
+`https://127.0.0.1:9/`. That wake-up check happened at 04:58:28, 241 minutes
+after the 00:57:27 boot. otad logged `Resumed from sleep by otad`, requested
+`https://127.0.0.1:9/?fields=update_interval,ota.device_type(ota.terry_prod.terry.user)...`
+and got `error code 7: Failed to connect to 127.0.0.1 port 9: Connection
+refused`. It then tried the compiled fallback `portalupdates.facebook.com`,
+which failed with `error code 6: Could not resolve host`, reported status 0
+and logged `Sleeping for 1000000 minutes`. The watcher counted zero requests
+to Meta hosts and five to the local port across the whole run. The only
+outbound traffic from the cold-boot check is one DNS query for a name that no
+longer resolves.
 
 The Portal Mini 192.168.1.74 (omni 3051355900018050) confirmed the fix on a
 second model. Its preflight reported the earlier gate-only file as
