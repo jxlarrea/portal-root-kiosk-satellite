@@ -14,6 +14,27 @@ experience with <a href="https://github.com/jxlarrea/kiosk-satellite">Kiosk Sate
 All changes are persistent and survive reboots.
 </p>
 
+> [!CAUTION]
+> **This project is archived and no longer maintained.**
+>
+> Meta patched GhostLock, the root exploit used by the provisioner, in newer
+> Portal firmware. Portals that already installed the patched firmware cannot
+> be provisioned and there is no known way to downgrade them.
+>
+> - **Portals on a [supported build](#supported-models):** The provisioner still
+>   works on the exact builds listed. Newer builds will not be added.
+> - **New or factory-reset Portals:** The initial setup can install the patched
+>   firmware as soon as the Portal connects to Wi-Fi. See
+>   [this community guide](https://github.com/jxlarrea/portal-root-kiosk-satellite/issues/53)
+>   for a way to block the update during setup.
+> - **Portals already provisioned:** Your changes stay in place. Keep
+>   [firmware updates blocked](#disable-automatic-meta-firmware-updates) and
+>   avoid factory resets.
+>
+> The code and documentation remain available for reference. Issues and pull
+> requests are closed. [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite)
+> is a separate project and is not affected.
+
 ## Overview
 
 The provisioner checks that the connected Portal has an exact supported model
@@ -107,17 +128,6 @@ The `aloha` software family is shared by more than one first-generation form
 factor. The original 10-inch Portal and 15.6-inch Portal+ share their firmware
 and kernel port, but the provisioner keeps separate exact product-model guards
 for `Portal` and `Portal+`.
-
-Other firmware builds still need their own verified target. To request support,
-open an issue with the retail model and this output. Do not publish an ADB
-address, pairing code or account information.
-
-```sh
-adb shell getprop ro.product.model
-adb shell getprop ro.product.device
-adb shell getprop ro.build.fingerprint
-adb shell uname -a
-```
 
 ## Step-by-step installation
 
